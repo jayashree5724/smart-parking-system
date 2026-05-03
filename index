@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Parking Violation System</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav {
+    background: #34495e;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+button {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+input {
+    padding: 8px;
+    margin: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚗 Smart Parking Violation System</h1>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Register</a>
+    <a href="#">Dashboard</a>
+    <a href="#">Admin</a>
+</nav>
+
+<div class="container">
+
+    <!-- Registration -->
+    <div class="card">
+        <h2>Register Vehicle</h2>
+        <input type="text" id="name" placeholder="Owner Name"><br>
+        <input type="text" id="vehicle" placeholder="Vehicle Number"><br>
+        <input type="text" id="phone" placeholder="Phone Number"><br>
+        <button onclick="register()">Register</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="card">
+        <h2>Vehicle Dashboard</h2>
+        <ul id="vehicleList"></ul>
+    </div>
+
+    <!-- Violations -->
+    <div class="card">
+        <h2>Violation Alerts 🚨</h2>
+        <ul id="alerts"></ul>
+    </div>
+
+</div>
+
+<script>
+
+let vehicles = [];
+let violations = [];
+
+// Register vehicle
+function register() {
+    let name = document.getElementById("name").value;
+    let vehicle = document.getElementById("vehicle").value;
+    let phone = document.getElementById("phone").value;
+
+    vehicles.push({name, vehicle, phone});
+    displayVehicles();
+
+    alert("Vehicle Registered!");
+}
+
+// Display vehicles
+function displayVehicles() {
+    let list = document.getElementById("vehicleList");
+    list.innerHTML = "";
+
+    vehicles.forEach(v => {
+        list.innerHTML += `<li>${v.vehicle} - ${v.name}</li>`;
+    });
+}
+
+// Simulate violation detection
+function detectViolation() {
+    if (vehicles.length === 0) return;
+
+    let random = vehicles[Math.floor(Math.random() * vehicles.length)];
+
+    let alertMsg = `${random.vehicle} - No Parking Violation Detected!`;
+    violations.push(alertMsg);
+
+    displayAlerts();
+}
+
+// Display alerts
+function displayAlerts() {
+    let list = document.getElementById("alerts");
+    list.innerHTML = "";
+
+    violations.forEach(v => {
+        list.innerHTML += `<li>${v}</li>`;
+    });
+}
+
+// Auto simulate every 5 seconds
+setInterval(detectViolation, 5000);
+
+</script>
+
+</body>
+</html>
